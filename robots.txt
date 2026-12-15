@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://klingersa.com.br/sitemap.xml
