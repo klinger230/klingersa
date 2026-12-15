@@ -183,9 +183,11 @@ section{scroll-margin-top:84px}
   .arrow{width:46px;height:46px}
 }
 
-/* painel esticado de verdade: largura total em qualquer tela */
-.hero-grid{grid-template-columns:1fr;gap:44px}
+
+/* painel ao lado das palavras, bem esticado */
+.hero-grid{grid-template-columns:minmax(300px,.8fr) minmax(0,1.4fr);gap:40px;align-items:center}
 .board{width:100%;max-width:none}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}.rv{opacity:1;transform:none}
   *{transition:none!important;animation:none!important}
