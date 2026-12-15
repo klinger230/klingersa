@@ -441,6 +441,10 @@ blockquote.rv.on{transform:none;filter:none}
 .status.edu{background:#eab308;color:#1a1400}
 .proj.edu{background:linear-gradient(90deg,rgba(234,179,8,.20),rgba(234,179,8,.05));border:1px solid rgba(234,179,8,.55);border-radius:18px;padding-left:18px;padding-right:18px}.proj.edu .idx{color:#facc15}
 .chip-edu{background:#eab308!important;color:#1a1400!important;border-color:#eab308!important}
+.status.ent{background:linear-gradient(90deg,#ff2e63,#a855f7);color:#fff}
+.proj.ent{background:linear-gradient(90deg,rgba(255,46,99,.22),rgba(168,85,247,.06));border:1px solid rgba(216,80,180,.6);border-radius:18px;padding-left:18px;padding-right:18px}.proj.ent .idx{color:#f472b6}
+.chip-ent{background:linear-gradient(90deg,#ff2e63,#a855f7)!important;color:#fff!important;border-color:transparent!important}
+@media(max-width:640px){.board .row{padding:7px 10px}.board .sub{display:none}.board .status{font-size:9px;padding:3px 7px;white-space:nowrap}.board .name{font-size:14px}}
 </style>
 <meta property="og:title" content="Klinger — klingersa.com.br">
 <meta property="og:description" content="Eu construo coisas que funcionam: bot, conversores e ferramentas empresariais, sem anúncio.">
@@ -472,13 +476,14 @@ blockquote.rv.on{transform:none;filter:none}
       </div>
     </div>
     <div class="board rv" aria-label="Painel de status dos projetos">
-      <div class="board-head mono"><span>Painel da casa</span><span class="live"><b></b> Ao vivo</span></div>
+      <div class="board-head mono"><span>Painel da casa</span><span style="flex:1;text-align:center;font-size:10px"><i style="color:#22c55e;font-style:normal">●</i> empresarial <i style="color:#eab308;font-style:normal">●</i> educação <i style="color:#d850b4;font-style:normal">●</i> entretenimento</span><span class="live"><b></b> Ao vivo</span></div>
       <div class="row"><div><div class="name">Bing Search Bot</div><div class="sub">o carro-chefe · 8 servidores e crescendo</div></div><span class="status flagship">CARRO-CHEFE</span></div>
-      <div class="row"><div><div class="name">Conversor de Vídeos</div><div class="sub">roda no navegador, sem upload</div></div><span class="status">ONLINE</span></div>
-      <div class="row"><div><div class="name">Conversor de XML</div><div class="sub">nota fiscal → Excel e DANFSe, sem certificado</div></div><span class="status biz">EMPRESARIAL</span></div>
-      <div class="row"><div><div class="name">Conversor de OFX</div><div class="sub">extrato do banco → Excel, sem subir nada</div></div><span class="status biz">EMPRESARIAL</span></div>
-      <div class="row"><div><div class="name">Livro Livre</div><div class="sub">e-book e PDF grátis, 31 ferramentas</div></div><span class="status edu">EDUCAÇÃO</span></div>
-      <div class="row"><div><div class="name">Gerador de Tabela</div><div class="sub">site + app Android</div></div><span class="status">ONLINE</span></div>
+      <div class="row"><div><div class="name">Conversor de Vídeos</div><div class="sub">roda no navegador, sem upload</div></div><span class="status ent">●</span></div>
+      <div class="row"><div><div class="name">Conversor de XML</div><div class="sub">nota fiscal → Excel e DANFSe, sem certificado</div></div><span class="status biz">●</span></div>
+      <div class="row"><div><div class="name">Conversor de OFX</div><div class="sub">extrato do banco → Excel, sem subir nada</div></div><span class="status biz">●</span></div>
+      <div class="row"><div><div class="name">Livro Livre</div><div class="sub">e-book e PDF grátis, 31 ferramentas</div></div><span class="status edu">●</span></div>
+      <div class="row"><div><div class="name">BaixaTudo</div><div class="sub">Instagram e TikTok sem marca d'água</div></div><span class="status ent">●</span></div>
+      <div class="row"><div><div class="name">Gerador de Tabela</div><div class="sub">site + app Android</div></div><span class="status ent">●</span></div>
       <div class="clock"><span class="mono">Hora da casa</span><time id="clock">--:--:--</time></div>
     </div>
   </div></div></div>
@@ -488,7 +493,7 @@ blockquote.rv.on{transform:none;filter:none}
     <h2 class="rv">Bonito por fora. Sério por dentro.</h2>
     <p class="rv">Nada aqui é enfeite: cada projeto nasceu de uma necessidade real, foi testado até aguentar o uso diário e continua recebendo cuidado. <strong>Design não é maquiagem</strong> — é a prova visível de que alguém se importou com cada detalhe.</p>
     <div class="nums rv">
-      <div class="num"><b>6<i>.</i></b><span>projetos na vitrine, todos funcionando</span></div>
+      <div class="num"><b>7<i>.</i></b><span>projetos na vitrine, todos funcionando</span></div>
       <div class="num"><b>8<i>.</i></b><span>servidores usando o Bing Search Bot</span></div>
       <div class="num"><b>0<i>.</i></b><span>anúncios, rastreadores ou pegadinhas</span></div>
     </div>
@@ -507,18 +512,18 @@ blockquote.rv.on{transform:none;filter:none}
       <div class="meta"><span class="chip chip-flag">Carro-chefe</span><span class="chip">Bot</span><span class="chip">Discord</span><span class="chip">Busca</span></div></div>
       <span class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
-    <a class="proj rv" href="https://klinger230.github.io/conversor-de-videos/">
+    <a class="proj rv ent" href="https://klinger230.github.io/conversor-de-videos/">
       <span class="idx">/02</span>
       <div><h3>Conversor de Vídeos Online</h3>
       <p>Converte direto no navegador. Seus arquivos nunca saem do seu aparelho — privacidade de verdade, não promessa.</p>
-      <div class="meta"><span class="chip">Site</span><span class="chip">Privacidade</span><span class="chip">Grátis</span></div></div>
+      <div class="meta"><span class="chip chip-ent">Entretenimento</span><span class="chip">Privacidade</span><span class="chip">Grátis</span></div></div>
       <span class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
-    <a class="proj rv" href="https://klinger230.github.io/gerador-tabela-campeonato/">
+    <a class="proj rv ent" href="https://klinger230.github.io/gerador-tabela-campeonato/">
       <span class="idx">/03</span>
       <div><h3>Gerador de Tabela de Campeonato</h3>
       <p>Tabelas completas com escudos reais e critérios de desempate, no padrão de transmissão esportiva. Tem app Android também.</p>
-      <div class="meta"><span class="chip">Site</span><span class="chip">Futebol</span><span class="chip">App</span></div></div>
+      <div class="meta"><span class="chip chip-ent">Entretenimento</span><span class="chip">Futebol</span><span class="chip">App</span></div></div>
       <span class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
 
@@ -543,6 +548,13 @@ blockquote.rv.on{transform:none;filter:none}
       <div><h3>Livro Livre</h3>
       <p>E-book e PDF sem pagar pedágio: 31 ferramentas grátis no navegador — converter EPUB, unir, dividir, girar e muito mais. O que nos outros é pago, aqui é grátis.</p>
       <div class="meta"><span class="chip chip-edu">Educação</span><span class="chip">E-book</span><span class="chip">PDF</span><span class="chip">Grátis</span></div></div>
+      <span class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="proj rv ent" href="https://klinger230.github.io/baixa-tudo/">
+      <span class="idx">/07</span>
+      <div><h3>BaixaTudo</h3>
+      <p>Colou o link, baixou sem marca d'água: vídeo do Instagram e do TikTok limpo, grátis e sem anúncio.</p>
+      <div class="meta"><span class="chip chip-ent">Entretenimento</span><span class="chip">Instagram</span><span class="chip">TikTok</span><span class="chip">Sem marca</span></div></div>
       <span class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
   </div></section>
@@ -653,7 +665,7 @@ window.addEventListener('focus',tick);
 <script>
 (function(){
   var nums=document.querySelector('.nums'); if(!nums) return;
-  var valores=[6,8,0];
+  var valores=[7,8,0];
   function conta(){
     nums.querySelectorAll('.num b').forEach(function(b,i){
       var alvo=valores[i], inicio=null;
