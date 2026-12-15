@@ -216,7 +216,7 @@ h1{animation:sobe .9s .18s both}
 .lede{animation:sobe .9s .34s both}
 .ctas{animation:sobe .9s .5s both}
 .board{animation:entra-direita 1s .3s both;overflow:hidden}
-.board::after{content:"";position:absolute;top:0;bottom:0;width:38%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);animation:brilho 4.5s ease-in-out infinite;pointer-events:none}
+.board::after{content:"";position:absolute;top:0;bottom:0;width:38%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);animation:brilho 7s ease-in-out infinite;pointer-events:none}
 .board .row{animation:sobe .7s both;transition:background .25s,padding-left .25s}
 .board .row:nth-child(2){animation-delay:.55s}.board .row:nth-child(3){animation-delay:.7s}.board .row:nth-child(4){animation-delay:.85s}.board .row:nth-child(5){animation-delay:1s}
 .status.flagship{animation:pulsa 2s ease-in-out infinite}
@@ -232,9 +232,9 @@ h1{animation:sobe .9s .18s both}
 .reveal.on{opacity:1;transform:none}
 
 /* selos piscando, como o pai pediu */
-@keyframes pisca{0%,100%{opacity:1}50%{opacity:.55}}
-.status{animation:pisca 2.6s ease-in-out infinite!important}
-.board-head .live b{animation:pisca 2.2s ease-in-out infinite!important}
+@keyframes pisca{0%,100%{opacity:1}50%{opacity:.08}}
+.status{animation:pisca 3.4s ease-in-out infinite!important}
+.board-head .live b{animation:pisca 3s ease-in-out infinite!important}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}.rv{opacity:1;transform:none}
   *{transition:none!important;animation:none!important}
