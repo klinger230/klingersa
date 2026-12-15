@@ -195,6 +195,14 @@ section{scroll-margin-top:84px}
 h1{font-size:clamp(46px,5.6vw,82px);overflow-wrap:break-word}
 .board{position:relative;z-index:1}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}h1{font-size:clamp(44px,12vw,72px)}}
+
+/* cada metade cheia: texto no verde, painel esticado no vermelho */
+.wrap{max-width:1440px}
+.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:stretch}
+.hero-grid>*{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.board{width:100%;height:100%;display:flex;flex-direction:column}
+.board .row{flex:1}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.board{height:auto}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}.rv{opacity:1;transform:none}
   *{transition:none!important;animation:none!important}
