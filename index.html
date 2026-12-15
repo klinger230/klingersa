@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klinger — klingersa.com.br</title>
+<meta name="description" content="Programas, bots e ferramentas que funcionam de verdade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0e0f10; --panel:#17191b; --panel2:#1e2124;
+  --paper:#f4f4f2; --white:#ffffff;
+  --txt:#eceeed; --muted:#9aa0a3; --faint:#6b7175;
+  --signal:#ff4b1f; --signal-ink:#160a06;
+  --line:rgba(255,255,255,.09);
+  --sans:'Archivo',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--txt);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--signal);color:#fff}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+
+/* topo */
+header{position:sticky;top:0;z-index:20;background:rgba(14,15,16,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font-weight:800;font-stretch:125%;letter-spacing:.06em;font-size:19px;display:flex;align-items:center;gap:12px}
+.brand i{width:11px;height:11px;background:var(--signal);display:inline-block}
+.links{display:flex;gap:34px;color:var(--muted)}
+.links a{transition:color .25s}.links a:hover{color:#fff}
+@media(max-width:640px){.links{gap:18px}.wrap{padding:0 20px}}
+
+/* hero */
+.hero{padding:96px 0 84px;border-bottom:1px solid var(--line);position:relative;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:72px 72px;background-position:center top}
+.hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:64px;align-items:center}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr;gap:48px}}
+.tag{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:8px 16px;color:var(--muted)}
+.tag b{width:7px;height:7px;border-radius:50%;background:var(--signal);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+h1{font-size:clamp(52px,7.4vw,104px);line-height:.98;font-weight:800;font-stretch:118%;letter-spacing:-.015em;margin:34px 0 28px;text-transform:uppercase}
+h1 .out{color:transparent;-webkit-text-stroke:2px var(--txt)}
+h1 .sig{color:var(--signal)}
+.lede{max-width:54ch;color:var(--muted);font-size:18px}
+.lede strong{color:#fff;font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:42px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:10px;font-weight:700;font-size:14px;letter-spacing:.04em;transition:transform .25s,background .25s,color .25s,border-color .25s;cursor:pointer}
+.btn.solid{background:var(--signal);color:#fff}
+.btn.solid:hover{transform:translateY(-2px);background:#ff5c33}
+.btn.ghost{border:1px solid rgba(255,255,255,.22)}
+.btn.ghost:hover{border-color:#fff;transform:translateY(-2px)}
+
+/* painel vivo */
+.board{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.45)}
+.board-head{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line);color:var(--muted)}
+.board-head .live{color:var(--signal);display:flex;align-items:center;gap:8px}
+.board-head .live b{width:7px;height:7px;border-radius:50%;background:var(--signal);animation:pulse 1.6s infinite}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 24px;border-bottom:1px solid rgba(255,255,255,.05);transition:background .25s}
+.row:last-child{border-bottom:0}
+.row:hover{background:var(--panel2)}
+.row .name{font-weight:650;font-size:16px}
+.row .sub{color:var(--faint);font-size:13px;margin-top:2px}
+.status{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#7ee2a0;border:1px solid rgba(126,226,160,.35);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.clock{padding:22px 24px;display:flex;justify-content:space-between;align-items:baseline;background:rgba(255,75,31,.07)}
+.clock time{font-family:var(--mono);font-size:34px;font-weight:700;letter-spacing:.02em}
+.clock span{color:var(--muted)}
+
+/* faixa branca */
+.white{background:var(--paper);color:#111}
+.white .wrap{padding-top:96px;padding-bottom:96px}
+.white .mono{color:var(--signal)}
+.white h2{font-size:clamp(38px,5.4vw,68px);font-weight:800;font-stretch:115%;line-height:1.04;letter-spacing:-.01em;max-width:16ch;margin:22px 0 26px;text-transform:uppercase}
+.white p{max-width:62ch;color:#3c4043;font-size:18px}
+.white p strong{color:#111}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#dddeda;border:1px solid #dddeda;margin-top:64px}
+@media(max-width:760px){.nums{grid-template-columns:1fr}}
+.num{background:var(--paper);padding:36px 32px}
+.num b{font-size:56px;font-weight:800;font-stretch:120%;display:block;line-height:1}
+.num b i{color:var(--signal);font-style:normal}
+.num span{color:#6b7175;font-size:14px;display:block;margin-top:10px}
+
+/* projetos: lista editorial */
+.projects{padding:104px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-bottom:30px}
+.sec-head .mono{color:var(--signal)}
+.sec-head h2{font-size:clamp(38px,5.4vw,64px);font-weight:800;font-stretch:115%;line-height:1.02;text-transform:uppercase;margin-top:18px}
+.sec-head p{color:var(--muted);max-width:38ch}
+.proj{display:grid;grid-template-columns:90px 1fr auto;gap:28px;align-items:center;padding:38px 18px;border-top:1px solid var(--line);transition:background .3s,padding .3s;position:relative}
+.proj:last-of-type{border-bottom:1px solid var(--line)}
+.proj:hover{background:var(--panel);padding-left:30px}
+.proj .idx{font-family:var(--mono);color:var(--faint);font-size:13px}
+.proj h3{font-size:clamp(26px,3.4vw,40px);font-weight:750;font-stretch:112%;line-height:1.1}
+.proj p{color:var(--muted);max-width:58ch;margin-top:8px}
+.proj .meta{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.arrow{width:56px;height:56px;border:1px solid rgba(255,255,255,.22);border-radius:50%;display:grid;place-items:center;transition:background .3s,border-color .3s,transform .3s;flex:none}
+.proj:hover .arrow{background:var(--signal);border-color:var(--signal);transform:rotate(-45deg)}
+@media(max-width:760px){.proj{grid-template-columns:1fr auto}.proj .idx{display:none}}
+
+/* sala de jogos: grafite calmo, sinal só nos detalhes */
+.games{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.games .wrap{padding-top:96px;padding-bottom:96px}
+.games .mono{color:var(--signal)}
+.games h2{font-size:clamp(38px,5.4vw,64px);font-weight:800;font-stretch:115%;line-height:1.02;text-transform:uppercase;margin:18px 0 16px}
+.games h2 em{color:var(--signal);font-style:normal}
+.games .sub{max-width:56ch;color:var(--muted);font-size:17px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:54px}
+@media(max-width:860px){.trio{grid-template-columns:1fr}}
+.game{background:var(--ink);border:1px solid var(--line);border-radius:16px;padding:34px;transition:transform .3s,border-color .3s;display:block}
+.game:hover{transform:translateY(-5px);border-color:rgba(255,75,31,.55)}
+.game .icon{width:50px;height:50px;border:1px solid rgba(255,75,31,.45);border-radius:14px;display:grid;place-items:center;margin-bottom:22px;color:var(--signal)}
+.game h3{font-size:27px;font-weight:750;font-stretch:112%}
+.game p{color:var(--muted);font-size:15px;margin-top:8px}
+.game .play{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;display:inline-block;margin-top:24px;color:var(--signal);border-bottom:2px solid var(--signal);padding-bottom:3px}
+
+/* manifesto + rodapé */
+.manifesto{padding:120px 0;text-align:left}
+.manifesto blockquote{font-size:clamp(30px,4.4vw,52px);font-weight:750;font-stretch:112%;line-height:1.22;max-width:22ch}
+.manifesto blockquote em{color:var(--signal);font-style:normal}
+.manifesto cite{display:block;margin-top:30px;font-style:normal;color:var(--faint)}
+footer{border-top:1px solid var(--line);padding:48px 0 56px;color:var(--faint)}
+.foot{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;align-items:center}
+.foot .brand{color:var(--muted)}
+
+/* movimento: entrada, rolagem e resposta ao clique */
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes boardIn{from{opacity:0;transform:translateY(34px) rotate(1.2deg)}to{opacity:1;transform:none}}
+@keyframes drift{from{background-position:center top}to{background-position:center 144px}}
+.hero{animation:drift 14s linear infinite alternate}
+.hero .rv{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.hero .tag{animation-delay:.05s}.hero h1{animation-delay:.16s}
+.hero .lede{animation-delay:.3s}.hero .cta{animation-delay:.44s}
+.hero .board{animation:boardIn 1s .35s cubic-bezier(.2,.8,.2,1) both}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.hero .rv{opacity:1;transform:none}
+.rv.in{opacity:1;transform:none}
+@supports (animation-timeline:view()){
+  section .rv,.manifesto .rv{animation:rise .9s cubic-bezier(.2,.8,.2,1) both;animation-timeline:view();animation-range:entry 0% entry 55%}
+}
+.btn:active,.game:active{transform:translateY(1px) scale(.98)}
+.proj:active{background:var(--panel2)}
+.links a{position:relative;padding:6px 0}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--signal);transition:width .3s}
+.links a:hover::after{width:100%}
+.row{transition:background .25s,padding-left .25s}
+.row:hover{padding-left:30px}
+.game .icon{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.game:hover .icon{transform:translateY(-4px) rotate(-6deg) scale(1.06)}
+.proj h3{transition:color .3s,transform .3s}
+.proj:hover h3{transform:translateX(6px)}
+.clock time{font-variant-numeric:tabular-nums}
+.status.flagship{color:#fff;background:var(--signal);border-color:var(--signal);font-weight:700}
+.chip-flag{color:#fff;background:var(--signal);border-color:var(--signal);font-weight:700}
+.flagship-proj{background:linear-gradient(90deg,rgba(255,75,31,.09),transparent 55%)}
+.flagship-proj .idx{color:var(--signal);font-weight:700}
+section{scroll-margin-top:84px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}.rv{opacity:1;transform:none}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><nav>
+  <a class="brand" href="#"><i></i>KLINGER</a>
+  <div class="links mono">
+    <a href="#projetos">Projetos</a>
+    <a href="#jogos">Jogos</a>
+    <a href="#sobre">Sobre</a>
+  </div>
+</nav></div></header>
+
+<main>
+  <div class="hero"><div class="wrap"><div class="hero-grid">
+    <div>
+      <span class="tag mono rv"><b></b> Casa oficial · Assis, SP</span>
+      <h1 class="rv">Eu construo<br><span class="out">coisas que</span><br>funcionam<span class="sig">.</span></h1>
+      <p class="lede rv">Sou o <strong>Klinger</strong> — programas, bots e ferramentas feitos do meu jeito, testados por mim e usados de verdade. <strong>Só entra na vitrine o que funciona.</strong> O resto fica na oficina até merecer.</p>
+      <div class="cta rv">
+        <a class="btn solid" href="#projetos">Ver os projetos</a>
+        <a class="btn ghost" href="#jogos">Jogar um pouquinho</a>
+      </div>
+    </div>
+    <div class="board rv" aria-label="Painel de status dos projetos">
+      <div class="board-head mono"><span>Painel da casa</span><span class="live"><b></b> Ao vivo</span></div>
+      <div class="row"><div><div class="name">Bing Search Bot</div><div class="sub">o carro-chefe · 8 servidores e crescendo</div></div><span class="status flagship">CARRO-CHEFE</span></div>
+      <div class="row"><div><div class="name">Conversor de Vídeos</div><div class="sub">roda no navegador, sem upload</div></div><span class="status">ONLINE</span></div>
+      <div class="row"><div><div class="name">Gerador de Tabela</div><div class="sub">site + app Android</div></div><span class="status">ONLINE</span></div>
+      <div class="row"><div><div class="name">Sala de jogos</div><div class="sub">cobrinha · memória · reflexo</div></div><span class="status">ABERTA</span></div>
+      <div class="clock"><span class="mono">Hora da casa</span><time id="clock">--:--:--</time></div>
+    </div>
+  </div></div></div>
+
+  <section class="white" id="sobre"><div class="wrap">
+    <span class="mono rv">O padrão da casa</span>
+    <h2 class="rv">Bonito por fora. Sério por dentro.</h2>
+    <p class="rv">Nada aqui é enfeite: cada projeto nasceu de uma necessidade real, foi testado até aguentar o uso diário e continua recebendo cuidado. <strong>Design não é maquiagem</strong> — é a prova visível de que alguém se importou com cada detalhe.</p>
+    <div class="nums rv">
+      <div class="num"><b>4<i>.</i></b><span>projetos na vitrine, todos funcionando</span></div>
+      <div class="num"><b>8<i>.</i></b><span>servidores usando o Bing Search Bot</span></div>
+      <div class="num"><b>0<i>.</i></b><span>anúncios, rastreadores ou pegadinhas</span></div>
+    </div>
+  </div></section>
+
+  <section class="projects" id="projetos"><div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="mono">A vitrine</span><h2>Projetos</h2></div>
+      <p>Clique e use. Sem cadastro, sem instalação escondida, sem letra miúda.</p>
+    </div>
+
+    <a class="proj rv flagship-proj" href="https://klinger230.github.io/bing-search-bot/">
+      <span class="idx">/01</span>
+      <div><h3>Bing Search Bot</h3>
+      <p>A busca do Bing dentro do Discord. O carro-chefe da casa: já roda em oito servidores, crescendo um a cada poucos dias — e cada comando é explicado antes de você instalar.</p>
+      <div class="meta"><span class="chip chip-flag">Carro-chefe</span><span class="chip">Bot</span><span class="chip">Discord</span><span class="chip">Busca</span></div></div>
+      <span class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="proj rv" href="https://klinger230.github.io/conversor-de-videos/">
+      <span class="idx">/02</span>
+      <div><h3>Conversor de Vídeos Online</h3>
+      <p>Converte direto no navegador. Seus arquivos nunca saem do seu aparelho — privacidade de verdade, não promessa.</p>
+      <div class="meta"><span class="chip">Site</span><span class="chip">Privacidade</span><span class="chip">Grátis</span></div></div>
+      <span class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="proj rv" href="https://klinger230.github.io/gerador-tabela-campeonato/">
+      <span class="idx">/03</span>
+      <div><h3>Gerador de Tabela de Campeonato</h3>
+      <p>Tabelas completas com escudos reais e critérios de desempate, no padrão de transmissão esportiva. Tem app Android também.</p>
+      <div class="meta"><span class="chip">Site</span><span class="chip">Futebol</span><span class="chip">App</span></div></div>
+      <span class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="proj rv" href="https://klinger230.github.io/portfolio/">
+      <span class="idx">/04</span>
+      <div><h3>Portfólio completo</h3>
+      <p>A coleção inteira: sites, apps e bots, cada um com seu lugar na prateleira.</p>
+      <div class="meta"><span class="chip">Sites</span><span class="chip">Apps</span><span class="chip">Bots</span></div></div>
+      <span class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+  </div></section>
+
+  <section class="games" id="jogos"><div class="wrap">
+    <span class="mono rv">A sala de jogos</span>
+    <h2 class="rv">Pra relaxar,<br>um <em>joguinho</em>.</h2>
+    <p class="sub rv">Pequenos, rápidos e sem instalação. Nasceram para acompanhar a espera de uma conversão — e ficaram porque são bons.</p>
+    <div class="trio">
+      <a class="game rv" href="https://klinger230.github.io/conversor-de-videos/">
+        <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17c4 0 4-10 8-10s4 10 8 10"/><circle cx="20" cy="17" r="1.6" fill="currentColor"/></svg></span>
+        <h3>Cobrinha</h3><p>A clássica, com paredes-portal: saiu de um lado, entrou do outro.</p>
+        <span class="play">Jogar agora</span>
+      </a>
+      <a class="game rv" href="https://klinger230.github.io/conversor-de-videos/">
+        <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>
+        <h3>Memória</h3><p>Encontre os pares contra o relógio — ele começa na primeira carta.</p>
+        <span class="play">Jogar agora</span>
+      </a>
+      <a class="game rv" href="https://klinger230.github.io/conversor-de-videos/">
+        <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></span>
+        <h3>Reflexo</h3><p>Esperou o sinal, clicou. Simples assim — difícil é ser o mais rápido.</p>
+        <span class="play">Jogar agora</span>
+      </a>
+    </div>
+  </div></section>
+
+  <section class="manifesto"><div class="wrap">
+    <blockquote class="rv">Reputação leva tempo pra ganhar e um clique pra perder. Por isso, aqui, <em>só entra o que funciona.</em></blockquote>
+    <cite class="mono rv">— Klinger, sobre a própria vitrine</cite>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><div class="foot">
+  <span class="brand"><i></i>KLINGER</span>
+  <span class="mono">Feito com capricho · Assis, SP</span>
+  <span class="mono">© 2026</span>
+</div></div></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const clock=document.getElementById('clock');
+const pad=n=>String(n).padStart(2,'0');
+const tick=()=>{const d=new Date();clock.textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())};
+tick();
+setInterval(tick,250);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+window.addEventListener('focus',tick);
+</script>
+</body>
+</html>
