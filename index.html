@@ -188,6 +188,13 @@ section{scroll-margin-top:84px}
 .hero-grid{grid-template-columns:minmax(300px,.8fr) minmax(0,1.4fr);gap:40px;align-items:center}
 .board{width:100%;max-width:none}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+
+/* sem sobreposição: manchete cabe na coluna dela */
+.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center}
+.hero-grid>*{min-width:0}
+h1{font-size:clamp(46px,5.6vw,82px);overflow-wrap:break-word}
+.board{position:relative;z-index:1}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}h1{font-size:clamp(44px,12vw,72px)}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}.rv{opacity:1;transform:none}
   *{transition:none!important;animation:none!important}
