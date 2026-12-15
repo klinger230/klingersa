@@ -235,6 +235,16 @@ h1{animation:sobe .9s .18s both}
 @keyframes pisca{0%,100%{opacity:1}50%{opacity:.08}}
 .status{animation:pisca 3.4s ease-in-out infinite!important}
 .board-head .live b{animation:pisca 3s ease-in-out infinite!important}
+
+/* palavras e cliques animados, calminhos */
+html{scroll-behavior:smooth}
+h1 .palavra{display:inline-block;opacity:0;transform:translateY(46px) rotate(2deg);animation:palavra 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes palavra{to{opacity:1;transform:none}}
+@keyframes destino{0%{box-shadow:inset 0 0 0 0 rgba(255,77,31,0)}25%{box-shadow:inset 0 0 0 3px rgba(255,77,31,.85)}100%{box-shadow:inset 0 0 0 0 rgba(255,77,31,0)}}
+section.chegou{animation:destino 1.8s ease-in-out}
+nav a{position:relative;transition:color .3s}
+nav a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--signal,#ff4d1f);transition:width .45s ease}
+nav a:hover::after,nav a.ativo::after{width:100%}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}.rv{opacity:1;transform:none}
   *{transition:none!important;animation:none!important}
@@ -358,6 +368,45 @@ tick();
 setInterval(tick,250);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 window.addEventListener('focus',tick);
+</script>
+
+<script>
+(function(){
+  var h1=document.querySelector('h1');
+  if(h1 && !h1.dataset.animado){
+    h1.dataset.animado='1';
+    var delay=0.15;
+    function wrap(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(n){
+        if(n.nodeType===3){
+          var frag=document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function(part){
+            if(!part) return;
+            if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(' '));return;}
+            var s=document.createElement('span');s.className='palavra';s.textContent=part;
+            s.style.animationDelay=delay+'s';delay+=0.22;frag.appendChild(s);
+          });
+          node.replaceChild(frag,n);
+        }else if(n.nodeType===1 && n.tagName!=='BR'){wrap(n);}
+      });
+    }
+    wrap(h1);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('href');
+      if(id.length<2) return;
+      var alvo=document.querySelector(id);
+      if(!alvo) return;
+      e.preventDefault();
+      document.querySelectorAll('nav a').forEach(function(x){x.classList.remove('ativo')});
+      if(a.closest('nav')) a.classList.add('ativo');
+      alvo.scrollIntoView({behavior:'smooth',block:'start'});
+      setTimeout(function(){alvo.classList.remove('chegou');void alvo.offsetWidth;alvo.classList.add('chegou');},650);
+      history.replaceState(null,'',id);
+    });
+  });
+})();
 </script>
 </body>
 </html>
