@@ -245,6 +245,11 @@ section.chegou{animation:destino 1.8s ease-in-out}
 nav a{position:relative;transition:color .3s}
 nav a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--signal,#ff4d1f);transition:width .45s ease}
 nav a:hover::after,nav a.ativo::after{width:100%}
+
+/* manchete nunca some */
+h1 .palavra{opacity:1;animation:palavra 1.1s cubic-bezier(.2,.7,.2,1) both!important}
+.hero-grid>*:first-child{align-items:flex-start}
+.eyebrow{align-self:flex-start}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}.rv{opacity:1;transform:none}
   *{transition:none!important;animation:none!important}
