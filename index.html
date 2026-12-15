@@ -160,6 +160,24 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;color:var(--faint)}
 .flagship-proj{background:linear-gradient(90deg,rgba(255,75,31,.09),transparent 55%)}
 .flagship-proj .idx{color:var(--signal);font-weight:700}
 section{scroll-margin-top:84px}
+
+/* painel no celular: nada espremido, nada sobreposto */
+@media(max-width:560px){
+  .board-head{padding:16px 20px;gap:12px}
+  .board-head .mono,.board-head span{white-space:nowrap}
+  .row{flex-direction:column;align-items:flex-start;gap:10px;padding:20px}
+  .row:hover{padding-left:20px}
+  .row .name{font-size:19px}
+  .row .sub{font-size:14px}
+  .status{align-self:flex-start}
+  .clock{flex-direction:column;align-items:flex-start;gap:6px;padding:20px}
+  .clock time{font-size:40px;line-height:1}
+  .hero{padding:64px 0 56px}
+  h1{font-size:clamp(44px,13vw,64px)}
+  .proj{padding:30px 6px}
+  .proj:hover{padding-left:10px}
+  .arrow{width:46px;height:46px}
+}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}.rv{opacity:1;transform:none}
   *{transition:none!important;animation:none!important}
