@@ -478,7 +478,7 @@ blockquote.rv.on{transform:none;filter:none}
       </div>
     </div>
     <div class="board rv" aria-label="Painel de status dos projetos">
-      <div class="board-head mono"><span>Painel da casa</span><span style="flex:1;text-align:center;font-size:10px"><i style="color:#22c55e;font-style:normal">●</i> empresarial <i style="color:#eab308;font-style:normal">●</i> educação <i style="color:#d850b4;font-style:normal">●</i> entretenimento</span><span class="live"><b></b> Ao vivo</span></div>
+      <div class="board-head mono"><span>Painel da casa</span><span class="legenda-cores" style="flex:1;text-align:center;font-size:10px"><i style="color:#22c55e;font-style:normal">●</i> empresarial <i style="color:#eab308;font-style:normal">●</i> educação <i style="color:#d850b4;font-style:normal">●</i> entretenimento</span><span class="live"><b></b> Ao vivo</span></div>
       <div class="row"><div><div class="name">Bing Search Bot</div><div class="sub">o carro-chefe · 8 servidores e crescendo</div></div><span class="status flagship">CARRO-CHEFE</span></div>
       <div class="row"><div><div class="name">Direitos Claros</div><div class="sub">seu dinheiro em português claro</div></div><span class="status biz">●</span></div>
       <div class="row"><div><div class="name">Conversor de Vídeos</div><div class="sub">roda no navegador, sem upload</div></div><span class="status ent">●</span></div>
@@ -748,6 +748,16 @@ window.addEventListener('focus',tick);
 </style>
 
 <style>
+/* legenda de cores do painel: rola com o dedo no celular, sem cortar o entretenimento */
+html,body{overflow-x:hidden;overflow-x:clip}
+img,svg{max-width:100%}
+.board-head>*{flex:none}
+.board-head .legenda-cores{flex:1 1 auto;min-width:0}
+@media(max-width:640px){
+  .board-head{gap:10px}
+  .board-head .legenda-cores{overflow-x:auto;overflow-y:hidden;white-space:nowrap;text-align:left;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;padding:4px 18px 4px 2px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .board-head .legenda-cores::-webkit-scrollbar{display:none}
+}
 .lingua-casa{background:transparent;color:inherit;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 8px;font:inherit;font-size:11px;letter-spacing:.08em;cursor:pointer;max-width:132px}
 .lingua-casa option{color:#111}
 .foot-lang{display:none}
